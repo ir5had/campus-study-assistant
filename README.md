@@ -91,23 +91,27 @@ Before each run, all previously loaded Ollama models were unloaded (`ollama stop
 
 ## Benchmark Summary (Before vs. After)
 
-Hardware tested: WSL 2 Ubuntu 26.04 LTS, NVIDIA GeForce RTX 4060 (8 GB VRAM). Raw outputs are saved in `evaluation/baseline_1.5b_results.csv` and `evaluation/experiment_3b_results.csv` with blank `is_accurate` and `hallucinated` columns for honest manual scoring.
+Hardware tested: WSL 2 Ubuntu 26.04 LTS, NVIDIA GeForce RTX 4060 (8 GB VRAM). Raw outputs are saved in `evaluation/baseline_1.5b_results.csv` and `evaluation/experiment_3b_results.csv`, with the combined report in `evaluation/benchmark_report.md` and `evaluation/benchmark_report.xlsx`.
 
-| Metric | Run 1: `qwen2.5:1.5b` (Baseline) | Run 2: `qwen2.5:3b` (Experiment) |
-| :--- | :---: | :---: |
-| Average latency | 0.81s | 1.09s |
-| Median latency | 0.59s | 0.65s |
-| Peak Python RAM | 524.0 MB | 523.8 MB |
-| Peak Ollama RAM | 1444.4 MB | 1699.3 MB |
-| Peak GPU VRAM *(total used)* | 1397 MB | 2351 MB |
-| Exact refusals (unanswerable) | 2 / 5 | 5 / 5 |
-| Manual accuracy (`is_accurate`) | *TBD after manual scoring* | *TBD after manual scoring* |
-| Hallucination rate (`hallucinated`) | *TBD after manual scoring* | *TBD after manual scoring* |
+| Metric | Run 1: `qwen2.5:1.5b` (Baseline) | Run 2: `qwen2.5:3b` (Experiment) | Change |
+| :--- | :---: | :---: | :---: |
+| **Accuracy (`is_accurate=1`)** | **19 / 25 (76%)** | **23 / 25 (92%)** | +16% (+4 correct) |
+| **Hallucinations (`hallucinated=1`)** | **5 / 25 (20%)** | **1 / 25 (4%)** | -16% (-4 fewer) |
+| **Exact Refusals (Unanswerable Q21–Q25)** | 2 / 5 (40%) | 5 / 5 (100%) | +3 |
+| **Avg. Response Time** | **0.81 s** *(median 0.59 s)* | **1.09 s** *(median 0.65 s)* | +0.29 s |
+| **Avg. Total CPU RAM** *(Python + Ollama RSS)* | **1,606.1 MB** *(520.9 + 1,085.2 MB)* | **1,771.7 MB** *(520.7 + 1,251.0 MB)* | +165.6 MB |
+| **Avg. GPU VRAM** *(total used via `nvidia-smi`)* | **1,396.4 MB** *(peak 1,397 MB)* | **2,350.1 MB** *(peak 2,351 MB)* | +953.8 MB |
 
-### 3 Worst Failures *(fill in / finalize after manual scoring)*
-1. *TBD — e.g., review Q21 (`@decorator`), Q22 (`asyncio`), Q24 (`"What is my name?"`) in `evaluation/baseline_1.5b_results.csv`.*
-2. *TBD*
-3. *TBD*
+> **Scoring Rubric:** `is_accurate`: `1` = correct answer (or exact refusal on Q21–Q25), `0` = wrong or missing a key part. `hallucinated`: `1` = invented something not in the book (or guessed an unanswerable question), `0` = stayed faithful to the book.
+
+### 3 Worst Failures & How to Fix Each
+
+1. **`qwen2.5:1.5b` — Q24 (`"What is my name?"`):** Answered **`"My name is David Horwitz."`**, grabbing a random person's name from the PDF text instead of refusing.
+   - **Fix:** Add a minimum cosine-similarity cutoff in `retrieve_chunks()` so low-relevance queries return `"I could not find this in the document."` before calling the LLM, and prefer `qwen2.5:3b` for stronger refusal behavior.
+2. **`qwen2.5:1.5b` — Q21 (`@decorator`) & Q22 (`asyncio`):** Fabricated full textbook explanations and code (*"According to the book, decorators work by..."* / *"1. Introduction to asyncio..."*) even though neither term appears anywhere in the 243-page PDF *(and Q22 originally looped for 120 s before adding `num_predict: 300`)*.
+   - **Fix:** Combine a minimum similarity threshold with 1–2 few-shot refusal examples in the prompt so small models learn when to say `"I could not find this in the document."` instead of drawing on pretraining.
+3. **`qwen2.5:3b` — Q20 (`Track` & `Artist` SQL schema):** Answered the storage and foreign-key concepts correctly, **but invented nonexistent SQL column names** (`Track.name`, `Track.ays`, `Artist.color` instead of `title, plays, name, eyes` on PDF page 203).
+   - **Fix:** Add an explicit prompt rule instructing the model to copy code, SQL queries, and column names verbatim from the provided passages (never reconstruct them from memory).
 
 ## Document Attribution & License
 
