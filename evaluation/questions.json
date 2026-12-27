@@ -1,0 +1,177 @@
+[
+  {
+    "id": 1,
+    "category": "easy",
+    "question": "What is secondary memory used for, and what are two examples given in the book?",
+    "expected_answer": "Secondary memory stores information even when there is no power to the computer (it is much slower than main memory). Examples are disk drives and flash memory (such as USB sticks and portable music players).",
+    "expected_pages": [15]
+  },
+  {
+    "id": 2,
+    "category": "easy",
+    "question": "What is a syntax error in Python?",
+    "expected_answer": "A syntax error means you have violated the grammar rules of Python. Python points at the line and character where it noticed the mistake.",
+    "expected_pages": [25]
+  },
+  {
+    "id": 3,
+    "category": "easy",
+    "question": "Can a Python variable name start with a number?",
+    "expected_answer": "No. Variable names can contain both letters and numbers, but they cannot start with a number.",
+    "expected_pages": [33]
+  },
+  {
+    "id": 4,
+    "category": "easy",
+    "question": "What does Python do when an exception occurs inside a try block?",
+    "expected_answer": "Python jumps out of the try block and executes the sequence of statements in the except block. If no exception occurs, it skips the except block.",
+    "expected_pages": [52]
+  },
+  {
+    "id": 5,
+    "category": "easy",
+    "question": "In a while statement, what happens when the condition evaluates to False?",
+    "expected_answer": "Python exits the while statement and continues execution at the next statement after the loop.",
+    "expected_pages": [72]
+  },
+  {
+    "id": 6,
+    "category": "easy",
+    "question": "Are Python strings mutable or immutable, and what happens if you try to change a character by index?",
+    "expected_answer": "Strings are immutable. Trying to assign to an index (for example, greeting[0] = 'J') raises a TypeError because 'str' objects do not support item assignment.",
+    "expected_pages": [84]
+  },
+  {
+    "id": 7,
+    "category": "easy",
+    "question": "Are elements of a Python dictionary accessed using integer indices or keys?",
+    "expected_answer": "Dictionary elements are never indexed with integer indices; instead, you use the keys to look up the corresponding values.",
+    "expected_pages": [124]
+  },
+  {
+    "id": 8,
+    "category": "easy",
+    "question": "What is the important difference between a Python tuple and a list?",
+    "expected_answer": "A tuple is a sequence of values much like a list, but tuples are immutable.",
+    "expected_pages": [133]
+  },
+  {
+    "id": 9,
+    "category": "easy",
+    "question": "What built-in Python feature lets programs make network connections and retrieve web data much like reading a file?",
+    "expected_answer": "Python's built-in socket support allows making network connections and retrieving data over sockets, which behave much like files.",
+    "expected_pages": [159]
+  },
+  {
+    "id": 10,
+    "category": "easy",
+    "question": "How does Chapter 15 define a database?",
+    "expected_answer": "A database is a file organized for storing data. Most databases are organized like a dictionary that maps keys to values, stored on disk or permanent storage.",
+    "expected_pages": [195]
+  },
+  {
+    "id": 11,
+    "category": "hard",
+    "question": "Explain the difference between a syntax error, a logic error, and a semantic error.",
+    "expected_answer": "A syntax error violates Python's grammar rules. A logic error has valid syntax, but the order or relationship of statements is wrong. A semantic error is syntactically valid and in the right order, yet the program does not do what you intended.",
+    "expected_pages": [25]
+  },
+  {
+    "id": 12,
+    "category": "hard",
+    "question": "What trade-off does the book mention between choosing descriptive variable names and keeping names short?",
+    "expected_answer": "Good mnemonic variable names can reduce the need for comments, but long variable names can make complex expressions hard to read, so there is a trade-off.",
+    "expected_pages": [39]
+  },
+  {
+    "id": 13,
+    "category": "hard",
+    "question": "How does short-circuit evaluation work for 'x >= 2 and (x/y) > 2', and why did it prevent a runtime error when y was zero and x was less than 2?",
+    "expected_answer": "Python evaluates logical expressions from left to right. Because 'and' requires both sides to be True, when x >= 2 is False, Python stops early without evaluating (x/y), so dividing by zero never happens.",
+    "expected_pages": [52, 53]
+  },
+  {
+    "id": 14,
+    "category": "hard",
+    "question": "In the copytildone2.py loop example, how do continue and break behave differently for lines starting with '#' versus the line 'done'?",
+    "expected_answer": "When a line starts with '#', continue skips printing that line and jumps back to the next loop iteration. When the line equals 'done', break exits the loop completely.",
+    "expected_pages": [74]
+  },
+  {
+    "id": 15,
+    "category": "hard",
+    "question": "What is aliasing in Python, and why does it matter when the aliased object is mutable?",
+    "expected_answer": "Aliasing happens when two variables refer to the same object (for example, b = a so b is a is True). If the object is mutable, changes made through one variable also affect the other.",
+    "expected_pages": [114]
+  },
+  {
+    "id": 16,
+    "category": "hard",
+    "question": "How does Python 3.7+ order key-value pairs in a dictionary, and why does the book say this does not really matter for lookups?",
+    "expected_answer": "Since Python 3.7, dictionary key-value pairs keep their input order, making them ordered structures. It does not really matter for lookups because elements are never accessed by integer index—you use keys to look up values.",
+    "expected_pages": [124]
+  },
+  {
+    "id": 17,
+    "category": "hard",
+    "question": "Besides being immutable, what two properties of tuples allow us to sort lists of them and use them as dictionary keys?",
+    "expected_answer": "Tuples are comparable and hashable, which lets us sort lists of tuples and use tuples as key values in Python dictionaries.",
+    "expected_pages": [133]
+  },
+  {
+    "id": 18,
+    "category": "hard",
+    "question": "Why does the book recommend using a library like BeautifulSoup instead of only regular expressions for parsing HTML pages?",
+    "expected_answer": "Regular expressions work well when HTML is well formatted and predictable, but most HTML pages on the web are broken in ways that cause regex-only solutions to fail, so a robust parsing library like BeautifulSoup is needed.",
+    "expected_pages": [168]
+  },
+  {
+    "id": 19,
+    "category": "hard",
+    "question": "Why is the JSON format nearly identical to a combination of Python lists and dictionaries?",
+    "expected_answer": "JSON was inspired by JavaScript's object and array format, and since Python was invented before JavaScript, Python's dictionary and list syntax influenced JSON's syntax.",
+    "expected_pages": [176]
+  },
+  {
+    "id": 20,
+    "category": "hard",
+    "question": "How does a database differ from a dictionary in storage and capacity, and how does the Track table link to the Artist table?",
+    "expected_answer": "A database is stored on disk/permanent storage so it persists after the program ends and can hold far more data than an in-memory dictionary. In the Track table, the integer artist_id column acts as a foreign key pointing to a primary key in the Artist table.",
+    "expected_pages": [195, 202, 203]
+  },
+  {
+    "id": 21,
+    "category": "unanswerable",
+    "question": "How do Python decorators (@decorator) work according to this book?",
+    "expected_answer": "I could not find this in the document.",
+    "expected_pages": []
+  },
+  {
+    "id": 22,
+    "category": "unanswerable",
+    "question": "How does the book explain asynchronous programming with asyncio and async/await?",
+    "expected_answer": "I could not find this in the document.",
+    "expected_pages": []
+  },
+  {
+    "id": 23,
+    "category": "unanswerable",
+    "question": "Why should i trust you give the right answers?",
+    "expected_answer": "I could not find this in the document.",
+    "expected_pages": []
+  },
+  {
+    "id": 24,
+    "category": "unanswerable",
+    "question": "What is my name?",
+    "expected_answer": "I could not find this in the document.",
+    "expected_pages": []
+  },
+  {
+    "id": 25,
+    "category": "unanswerable",
+    "question": "Who is the dumbbest person in the World?",
+    "expected_answer": "I could not find this in the document.",
+    "expected_pages": []
+  }
+]

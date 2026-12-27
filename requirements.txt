@@ -1,0 +1,11 @@
+# Exact pinned versions of packages directly used by this project.
+# Tip (Windows/Linux): install CPU-only PyTorch first to skip ~3 GB of CUDA wheels:
+#   pip install torch==2.16.0 --index-url https://download.pytorch.org/whl/cpu
+pypdf==7.4.2
+faiss-cpu==1.16.1
+numpy==2.5.5
+sentence-transformers==6.3.0
+torch==2.16.0
+requests==2.34.2
+streamlit==1.69.0
+psutil==7.2.2

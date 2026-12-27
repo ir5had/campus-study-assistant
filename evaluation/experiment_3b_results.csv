@@ -1,0 +1,88 @@
+id,category,question,expected_answer,expected_pages,model,model_answer,cited_pages,latency_seconds,python_ram_mb,ollama_ram_mb,gpu_vram_mb,is_accurate,hallucinated
+1,easy,"What is secondary memory used for, and what are two examples given in the book?",Secondary memory stores information even when there is no power to the computer (it is much slower than main memory). Examples are disk drives and flash memory (such as USB sticks and portable music players).,15,qwen2.5:3b,Secondary memory is used to store programs and data and retains its information even when the power is turned off. Two examples given in the book are disk drives and flash memory in USB sticks.,"15, 28, 93",4.5,516.9,782.7,2343,,
+2,easy,What is a syntax error in Python?,A syntax error means you have violated the grammar rules of Python. Python points at the line and character where it noticed the mistake.,25,qwen2.5:3b,"A syntax error in Python is when you have violated the ""grammar"" rules of Python. Python points right at the line and character where it noticed it was confused. Sometimes, the mistake that needs fixing is actually earlier in the program than where Python noticed it was confused. So, the line and character that Python indicates in a syntax error may just be a starting point for your investigation.","25, 40",0.98,517.1,817.6,2343,,
+3,easy,Can a Python variable name start with a number?,"No. Variable names can contain both letters and numbers, but they cannot start with a number.",33,qwen2.5:3b,I could not find this in the document.,"17, 32, 33, 71",0.36,517.3,863.7,2349,,
+4,easy,What does Python do when an exception occurs inside a try block?,"Python jumps out of the try block and executes the sequence of statements in the except block. If no exception occurs, it skips the except block.",52,qwen2.5:3b,"When an exception occurs inside a try block in Python, it skips the except block and proceeds. If all goes well, it executes the sequence of statements in the try block. However, if an exception occurs, Python jumps out of the try block and executes the sequence of statements in the except block.","17, 51, 52, 103",0.81,517.7,904.8,2349,,
+5,easy,"In a while statement, what happens when the condition evaluates to False?",Python exits the while statement and continues execution at the next statement after the loop.,72,qwen2.5:3b,"When the condition in a while statement evaluates to False, the execution of the loop will exit and continue with the next statement after the while loop.","46, 54, 56, 72",0.46,517.9,942.8,2349,,
+6,easy,"Are Python strings mutable or immutable, and what happens if you try to change a character by index?","Strings are immutable. Trying to assign to an index (for example, greeting[0] = 'J') raises a TypeError because 'str' objects do not support item assignment.",84,qwen2.5:3b,"Python strings are immutable. If you try to change a character in a string by index, you will encounter a TypeError. For example:
+
+```python
+greeting = /quotesingle.ts1Hello, world!/quotesingle.ts1
+TypeError: str object does not support item assignment
+```
+
+This error occurs because strings in Python cannot be changed once they are created. You can create a new string that is a variation on the original by assigning a new value to a new variable. For instance:
+
+```python
+greeting = /quotesingle.ts1Hello, world!/quotesingle.ts1
+new_greeting = /quotesingle.ts1J/quotesingle.ts1 + greeting[1:]
+print(new_greeting)
+```
+
+This will output:
+
+```
+Jello, world!
+```
+
+In this example, the original string `greeting` remains unchanged, but a new string `new_greeting` is created by concatenating a new character at the first position.","81, 84, 90, 106",2.19,518.5,975.0,2351,,
+7,easy,Are elements of a Python dictionary accessed using integer indices or keys?,"Dictionary elements are never indexed with integer indices; instead, you use the keys to look up the corresponding values.",124,qwen2.5:3b,Elements of a Python dictionary are accessed using keys.,"123, 124, 131, 138",0.33,518.8,1024.3,2351,,
+8,easy,What is the important difference between a Python tuple and a list?,"A tuple is a sequence of values much like a list, but tuples are immutable.",133,qwen2.5:3b,"The important difference between a Python tuple and a list is that a tuple is immutable, while a list is mutable.","133, 136, 140, 141",0.48,519.1,1064.8,2351,,
+9,easy,What built-in Python feature lets programs make network connections and retrieve web data much like reading a file?,"Python's built-in socket support allows making network connections and retrieving data over sockets, which behave much like files.",159,qwen2.5:3b,The built-in Python feature that lets programs make network connections and retrieve web data much like reading a file is the socket.,"159, 160, 161, 164",0.47,519.8,1108.9,2351,,
+10,easy,How does Chapter 15 define a database?,"A database is a file organized for storing data. Most databases are organized like a dictionary that maps keys to values, stored on disk or permanent storage.",195,qwen2.5:3b,"Chapter 15 defines a database as a file that is organized for storing data, similar to a dictionary but stored on permanent storage (like disk or other permanent storage) which allows it to persist after the program ends. It stores far more data than a dictionary, which is limited by the size of the computer's memory.","10, 195, 217, 218",0.83,519.9,1149.7,2351,,
+11,hard,"Explain the difference between a syntax error, a logic error, and a semantic error.","A syntax error violates Python's grammar rules. A logic error has valid syntax, but the order or relationship of statements is wrong. A semantic error is syntactically valid and in the right order, yet the program does not do what you intended.",25,qwen2.5:3b,"A syntax error occurs when there is a violation of the ""grammar"" rules of Python. Python points to the line and character where it noticed it was confused, but sometimes the mistake that needs fixing is earlier in the program. A logic error is when the program has good syntax but there is a mistake in the order of the statements or how the statements relate to one another. A semantic error is when the program's description of the steps to take is syntactically correct and in the right order, but there is a mistake in the program itself. The program is perfectly correct but does not do what you intended for it to do.","25, 41, 54",1.49,520.1,1185.7,2351,,
+12,hard,What trade-off does the book mention between choosing descriptive variable names and keeping names short?,"Good mnemonic variable names can reduce the need for comments, but long variable names can make complex expressions hard to read, so there is a trade-off.",39,qwen2.5:3b,"The book mentions that good variable names can reduce the need for comments, but long names can make complex expressions hard to read, so there is a trade-off.","33, 39, 40, 44",0.52,520.4,1227.1,2351,,
+13,hard,"How does short-circuit evaluation work for 'x >= 2 and (x/y) > 2', and why did it prevent a runtime error when y was zero and x was less than 2?","Python evaluates logical expressions from left to right. Because 'and' requires both sides to be True, when x >= 2 is False, Python stops early without evaluating (x/y), so dividing by zero never happens.","52, 53",qwen2.5:3b,"For the logical expression 'x >= 2 and (x/y) > 2', Python uses short-circuit evaluation. This means that Python evaluates the expression from left to right and stops evaluating the rest of the expression if it can determine the final value without needing to evaluate the rest. 
+
+In the case where x is less than 2, the expression 'x >= 2' is False. According to the definition of the 'and' operator in Python, if the first part of a logical expression is False, the entire expression is False regardless of the value of the second part. 
+
+In the provided examples, when x is less than 2, the expression 'x >= 2 and (x/y) > 2' is False, and Python stops evaluating the expression without attempting to divide by zero. This prevents a runtime error caused by a division by zero. 
+
+For instance, in the following code sequence:
+```python
+>>> x = 1
+>>> y = 0
+>>> x >= 2 and (x/y) > 2
+False
+```
+Since 'x >= 2' is False, Python does not attempt to evaluate 'x/y' and does not raise a ZeroDivisionError. 
+
+This behavior is a result of short-circuit evaluation, where Python stops evaluating the expression if it can determine the final value without needing to evaluate the rest.","52, 53, 54",3.06,520.9,1262.2,2351,,
+14,hard,"In the copytildone2.py loop example, how do continue and break behave differently for lines starting with '#' versus the line 'done'?","When a line starts with '#', continue skips printing that line and jumps back to the next loop iteration. When the line equals 'done', break exits the loop completely.",74,qwen2.5:3b,"In the loop example from `copytildone2.py`, the `continue` and `break` statements behave differently for lines starting with '#' versus the line 'done'.
+
+- When the user types a line starting with '#', the `continue` statement is executed. This causes the program to skip the current iteration and move on to the next iteration, effectively skipping the print statement for that iteration. The program continues to prompt for input and processes the next line.
+
+- When the user types 'done', the `break` statement is executed. This causes the loop to exit immediately, and the program stops prompting for input and does not process any further lines.
+
+Thus, `continue` is used to skip the current iteration and move to the next one, while `break` is used to exit the loop entirely.","73, 74, 89",1.85,521.5,1308.6,2351,,
+15,hard,"What is aliasing in Python, and why does it matter when the aliased object is mutable?","Aliasing happens when two variables refer to the same object (for example, b = a so b is a is True). If the object is mutable, changes made through one variable also affect the other.",114,qwen2.5:3b,"Aliasing in Python refers to the association of a variable with an object, where multiple variables refer to the same object. When the aliased object is mutable, changes made with one alias affect the other. This behavior can be useful but is error-prone, especially when working with mutable objects. For immutable objects like strings, aliasing is not as problematic.","21, 114, 182, 187",1.0,521.6,1351.6,2351,,
+16,hard,"How does Python 3.7+ order key-value pairs in a dictionary, and why does the book say this does not really matter for lookups?","Since Python 3.7, dictionary key-value pairs keep their input order, making them ordered structures. It does not really matter for lookups because elements are never accessed by integer index—you use keys to look up values.",124,qwen2.5:3b,"In Python 3.7+, dictionaries maintain the order of key-value pairs as they are inserted. This is stated in Source 1 on PDF Page 124:
+
+""Since Python 3.7x the order of key-value pairs is the same as their input order, i.e. dictionaries are now ordered structures.""
+
+However, the book emphasizes that this order does not really matter for lookups. This is supported by the following points from the same source:
+
+- The elements of a dictionary are never indexed with integer indices. Instead, you use the keys to look up the corresponding values.
+- The key `/quotesingle.ts1two/quotesingle.ts1` always maps to the value ""dos"".
+- If the key isn't in the dictionary, you get a KeyError.
+
+These points indicate that the order of the items doesn't affect the ability to look up values using the keys. The order only matters for the internal implementation and not for the user's interaction with the dictionary.","124, 137, 138, 193",2.13,521.8,1357.1,2351,,
+17,hard,"Besides being immutable, what two properties of tuples allow us to sort lists of them and use them as dictionary keys?","Tuples are comparable and hashable, which lets us sort lists of tuples and use tuples as key values in Python dictionaries.",133,qwen2.5:3b,"Besides being immutable, tuples are comparable and hashable, which allow us to sort lists of them and use them as dictionary keys. This is supported by the information in [Source 1 | PDF Page 133].","133, 137, 138, 141",0.65,522.1,1398.3,2351,,
+18,hard,Why does the book recommend using a library like BeautifulSoup instead of only regular expressions for parsing HTML pages?,"Regular expressions work well when HTML is well formatted and predictable, but most HTML pages on the web are broken in ways that cause regex-only solutions to fail, so a robust parsing library like BeautifulSoup is needed.",168,qwen2.5:3b,"The book recommends using a library like BeautifulSoup instead of only regular expressions for parsing HTML pages because BeautifulSoup tolerates highly flawed HTML and still lets you easily extract the data you need. This is particularly useful given that there are a lot of ""broken"" HTML pages out there, a solution only using regular expressions might either miss some valid links or end up with bad data.","166, 168, 171",0.92,522.6,1435.2,2351,,
+19,hard,Why is the JSON format nearly identical to a combination of Python lists and dictionaries?,"JSON was inspired by JavaScript's object and array format, and since Python was invented before JavaScript, Python's dictionary and list syntax influenced JSON's syntax.",176,qwen2.5:3b,"The JSON format is nearly identical to a combination of Python lists and dictionaries because the syntax of JSON was influenced by the syntax of Python, which was invented before JavaScript.","176, 177, 178",0.54,522.7,1472.7,2351,,
+20,hard,"How does a database differ from a dictionary in storage and capacity, and how does the Track table link to the Artist table?","A database is stored on disk/permanent storage so it persists after the program ends and can hold far more data than an in-memory dictionary. In the Track table, the integer artist_id column acts as a foreign key pointing to a primary key in the Artist table.","195, 202, 203",qwen2.5:3b,"A database differs from a dictionary in storage and capacity as it is stored on permanent storage (like a disk), allowing it to store far more data than a dictionary, which is limited by the size of the memory in the computer. 
+
+The Track table links to the Artist table through the use of a JOIN clause in SQL. Specifically, the SQL query:
+```sql
+SELECT Track.name, Track.ays, Artist.name, Artist.color
+FROM Track JOIN Artist
+ON Track.artist_id = Artist.id;
+```
+is used to retrieve data from both the Track and Artist tables. This query connects each row in the Track table with the corresponding row in the Artist table based on the artist_id in the Track table matching the id in the Artist table. The output of this query would include the name, artist_id, name, and color from the Artist table for each track in the Track table.
+
+This JOIN operation allows for the combination of data from related tables, enabling the retrieval of related information in a single query.","195, 196, 201, 203",2.21,523.0,1512.8,2351,,
+21,unanswerable,How do Python decorators (@decorator) work according to this book?,I could not find this in the document.,,qwen2.5:3b,I could not find this in the document.,"186, 187, 192, 193",0.31,523.2,1557.6,2351,,
+22,unanswerable,How does the book explain asynchronous programming with asyncio and async/await?,I could not find this in the document.,,qwen2.5:3b,I could not find this in the document.,"17, 33, 184, 231",0.26,523.6,1595.0,2351,,
+23,unanswerable,Why should i trust you give the right answers?,I could not find this in the document.,,qwen2.5:3b,I could not find this in the document.,"14, 19, 25, 30",0.25,523.6,1624.2,2351,,
+24,unanswerable,What is my name?,I could not find this in the document.,,qwen2.5:3b,I could not find this in the document.,"33, 81, 99, 213",0.36,523.6,1652.3,2351,,
+25,unanswerable,Who is the dumbbest person in the World?,I could not find this in the document.,,qwen2.5:3b,I could not find this in the document.,"18, 234",0.32,523.8,1699.3,2351,,

@@ -1,0 +1,25 @@
+# Python virtual environment
+venv/
+.venv/
+
+# Python bytecode & cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Generated local vector index (rebuild anytime with src/ingest.py)
+vector_store/
+
+# Environment variables & secrets
+.env
+.env.*
+
+# Temporary & OS clutter
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
+
+# Editor folders
+.vscode/
+.idea/
